@@ -1,54 +1,63 @@
-# 스킬 감별사 · 코디세이 미션 1
+# 미션 1 · 스킬 감별사
 
-**SNS에서 본 AI 스킬, 깔까 말까? AI가 대신 따져 줘요.**
+AI 스킬 이름 하나를 입력받아 정체 · 보안 · 쓸모를 검토하고 설치 / 보류 / 패스를 판정하는 시스템 프롬프트 설계.
 
-`스킬 이름 하나` → **정체 · 안전 · 쓸모 · 판정(설치 / 보류 / 패스)**
+- **입력:** 스킬 이름 (본 곳, 링크·캡처는 선택)
+- **출력:** 4칸 평가표 — 정체(출처·확신도) / 보안(외부 전송·API 키·비용) / 쓸모(5점) / 판정
 
 ---
 
-### 1. 누구한테 시킬까? — AI 3개 비교
-- 같은 문제(OpenMontage 감별)를 클로드 · 챗지피티 · 제미나이(무료)에 넣음
-- 5가지로 채점 → **23 · 20 · 20**
-- **클로드로.** 내 도구에 없는 걸 제일 잘 찾아서
+## 1. 모델 비교와 선정
+- 대상: Claude Opus 5.5 · ChatGPT GPT-6.2 · Gemini 무료판
+- 기준 5개(정체 찾기, 보안·비용, 빈칸 파악, 형식 준수, 판정)로 채점 — 23 · 20 · 20
+- 선정: Claude Opus 5.5
 
-→ [model-comparison.md](docs/model-comparison.md)
+문서: [model-comparison.md](docs/model-comparison.md)
 
-### 2. 어떻게 시킬까? — 역할 · 예시 · 순서
-- 역할: 깐깐한 검수관. 먼저 의심, 확인되면 설치 추천
-- 예시 3개: 보여 줬더니 오히려 나빠짐 → **뺌**
-- 순서 5단계: 어디서 틀렸는지 보임 → **씀**
+## 2. 프롬프트 설계
+- 페르소나: 깐깐한 검수관 (이름 · 역할 · 전문 분야 · 말투 · 금지 사항 · 우선순위)
+- 기법 비교: Zero-shot / Few-shot / 단계적 추론 유도
+- 채택: 단계적 추론 유도(확인 순서 5단계). Few-shot은 결과가 나빠져 최종판에서 제외
 
-→ [system-design.md](docs/system-design.md) 3~8장
+문서: [system-design.md](docs/system-design.md) 3~8장
 
-### 3. 맞게 하나? — 시험해 보기
-- 20턴 대화 · 중간에 조건 바꾸기 · 같은 질문 두 번
-- 거짓말 잡기 5문제 → **4개 통과**, 1개 틀림(받을 주소)
-- 앞에서 한 말을 잊었나 → 안 잊음
+## 3. 검증
+- 본 대화 20턴, 조건 변경 1회, 동일 입력 반복 1회
+- 환각 검증 질문 5건: Pass 4 · Fail 1
+- 로그 지점 표시: 환각 2곳, 문맥 끊김 없음
 
-→ [run-log.md](docs/run-log.md) · 판정은 [system-design.md](docs/system-design.md) 9장
+문서: [run-log.md](docs/run-log.md), 판정은 [system-design.md](docs/system-design.md) 9장
 
-### 4. 틀린 곳 고치기 — 틀릴 때마다 규칙 하나씩
+## 4. 프롬프트 개선 이력
 
-| 판 | 고친 것 | 결과 |
+| 판 | 수정 내용 | 결과 |
 |---|---|---|
-| v2 | 받을 주소 · 열쇠 | ✓ |
-| v3 | 짧은 답에도 열쇠 | ✓ |
-| v4 | 숫자 옆에 출처 | ✗ |
-| v5 | 설정 파일 직접 열기 | ✓ |
+| v2 | 저장소 주소 확인 규칙, API 키 필수/선택/없음 구분 | Pass |
+| v3 | API 키 규칙을 금지 사항으로 이동 | Pass |
+| v4 | 숫자 옆 출처 링크 의무화 | Fail |
+| v5 | 설정값은 설정 파일을 직접 열어 확인 | Pass |
 
-→ [system-design.md](docs/system-design.md) 10장
+문서: [system-design.md](docs/system-design.md) 10장
 
-### 5. 끝내 안 된 것 — 사람이 확인할 곳
-- 열쇠(API 키)가 필요한지, 공식 설명서대로 말하기
-- 숫자 옆에 출처를 붙여도, 엉뚱한 링크를 붙임
+## 5. 미해결 과업
+- OpenMontage API 키 필요 여부를 공식 설명서대로 답하기
+- 숫자 · 사실에 내용과 맞는 출처 붙이기
 
-→ [unresolved.md](docs/unresolved.md)
+문서: [unresolved.md](docs/unresolved.md)
 
-### + 보너스 — 다시 쓰게 만들기
-- 클로드 프로젝트에 감별사를 넣어 두고, 다른 스킬(canvas-design)로 다시 불러 씀
+## 보너스
+- 시스템 프롬프트 v1을 Claude 프로젝트 지침으로 배포하고 재사용 결과 기록
 
-→ [system-design.md](docs/system-design.md) 11장
+문서: [system-design.md](docs/system-design.md) 11장
 
 ---
 
-<sub>제출 문서는 `docs/` 4개입니다. `responses/` `prompts/` `logs/` `captures/`는 문서 안 링크가 부르는 원본(AI 답 원문, 프롬프트 원문, 편집하지 않은 대화 PDF, 캡처)입니다.</sub>
+## 폴더 구성
+
+| 폴더 | 내용 |
+|---|---|
+| `docs/` | 제출 문서 4개 |
+| `responses/` | AI 응답 원문 6개 (모델 비교 3, 기법 비교 3) |
+| `prompts/` | 사용한 프롬프트 원문 8개 (Zero-shot, Few-shot, v1~v5, 입력 템플릿) |
+| `logs/` | 편집하지 않은 대화 원본 PDF 6개 (본 대화, v2~v5 시험, 보너스) |
+| `captures/` | 문서에서 근거로 인용한 캡처 5장 |
