@@ -10,3 +10,8 @@
 
 
 
+
+## 폴더
+- [training/](training/) — 입학 연수과정 미션 1~7
+- [main_course/](main_course/) — 본과정 미션
+  - [mission1](main_course/mission1/) — 스킬 감별사 (모델 비교와 페르소나 프롬프트 설계)
