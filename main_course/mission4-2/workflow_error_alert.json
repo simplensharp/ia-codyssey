@@ -1,0 +1,69 @@
+{
+  "name": "고장 알림",
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@example.com",
+        "subject": "[AI 신상 레이더] 실행 실패",
+        "emailType": "text",
+        "message": "={{ $json.workflow.name }} 실패 — {{ $json.execution.error.message }} / {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        0
+      ],
+      "id": "cbb33a19-9632-477b-a643-4c3ee47bb9cd",
+      "name": "실패 메일 보내기",
+      "webhookId": "WEBHOOK_ID",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CREDENTIAL_ID",
+          "name": "지메일-알림"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fb8a135f-95eb-4ae6-a7aa-f888f38f3075",
+      "name": "실패하면 시작"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "실패하면 시작": {
+      "main": [
+        [
+          {
+            "node": "실패 메일 보내기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "VERSION_ID",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "INSTANCE_ID"
+  },
+  "nodeGroups": [],
+  "id": "WORKFLOW_ID",
+  "tags": []
+}

@@ -1,0 +1,1308 @@
+{
+  "name": "AI 신상 레이더",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# AI 신상 레이더\n매일 오전 8시, AI·창작 도구의 새 버전·새 기능·할인 소식 한 편을 골라 세 줄로 기록합니다.",
+        "height": 180,
+        "width": 2220,
+        "color": 7
+      },
+      "id": "0bf3cca6-54dd-41a1-b7c0-59abb55cfcc5",
+      "name": "머리말",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        -656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 01 · 기사 수집\nAI타임스 · 전자신문",
+        "height": 460,
+        "width": 1060,
+        "color": 5
+      },
+      "id": "9b53e9a2-5d5b-47af-a643-08ca920ba2e6",
+      "name": "구간 01 · 기사 수집",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        -448
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 02 · 필터링\n최근 26시간 · 관심 키워드 · 노션 중복 제외",
+        "height": 460,
+        "width": 1060
+      },
+      "id": "ca9f0cd6-2e4c-45a9-a548-af3846fdee7b",
+      "name": "구간 02 · 새 기사만 남기기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        -448
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 03 · 5개로 줄이기\n1군·최신 순으로 최대 5건 · 없으면 정상 종료",
+        "height": 460,
+        "width": 1060
+      },
+      "id": "d5323884-c62e-486f-89aa-1b3ad29cef18",
+      "name": "구간 03 · 후보 추리기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 04 · 한 편 고르기\nGemini가 내 관심사를 보고 1건 선택",
+        "height": 460,
+        "width": 1060,
+        "color": 6
+      },
+      "id": "ebcf2ee4-88c5-4ef1-99ae-892b5956ccc3",
+      "name": "구간 04 · 한 편 고르기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 05 · 세 줄 요약\n쓰임새 · 적용 제품 · 달라진 점",
+        "height": 460,
+        "width": 1060,
+        "color": 6
+      },
+      "id": "b06cb4a9-5dc7-4947-9492-93f846c2f18f",
+      "name": "구간 05 · 세 줄 요약",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -928,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 06 · 감성 분류와 저장\n긍정/부정 딱지와 선택 이유를 노션에 함께 기록",
+        "height": 460,
+        "width": 1060,
+        "color": 4
+      },
+      "id": "ad1e3e81-f473-4cc6-a68e-41eed78b62ff",
+      "name": "구간 06 · 감성 분류와 저장",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        240,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "d546b8e9-b0ce-4fc6-b587-04c29d77878d",
+      "name": "매일 8시",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -848,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.aitimes.com/rss/allArticle.xml",
+        "options": {}
+      },
+      "id": "0d285be9-16f2-4804-92f0-594dfbdd7cda",
+      "name": " AI타임스 읽기",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -608,
+        -320
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bca96cd-fc5e-4597-a734-77b48e45b363",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "9ac0c83b-6b97-45e6-a231-e824004800a1",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "7e0b91ee-8a49-47a4-9217-e17b482662f2",
+              "name": "body",
+              "value": "={{ ($json.contentSnippet || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "cd0e31c3-233d-47e3-88a7-58480c412e23",
+              "name": "snippet",
+              "value": "={{ ($json.contentSnippet || '').slice(0, 300) }}",
+              "type": "string"
+            },
+            {
+              "id": "4f339483-1d01-4dab-b7e2-b8158e3b21c4",
+              "name": "published",
+              "value": "={{ DateTime.fromFormat($json.pubDate, 'yyyy-MM-dd HH:mm:ss', { zone: 'Asia/Seoul' }).toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "aa63f787-5721-48eb-b432-342e42e7bad7",
+              "name": "source",
+              "value": "AI타임스",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a7236b72-5699-4eaf-862c-03fa8b749d70",
+      "name": "AI타임스 정리",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -368,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://rss.etnews.com/04.xml",
+        "options": {}
+      },
+      "id": "9a91a64f-6e05-415f-83c9-81ad74fb6d39",
+      "name": "전자신문 읽기",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -608,
+        -128
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27567f9c-063c-4602-8443-62a65e435e68",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "836e615d-3397-4890-bf56-aee2325d22f9",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "3ceedd13-a4da-4507-a702-2aefcad4cb51",
+              "name": "body",
+              "value": "={{ ($json.contentSnippet || '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "04688672-3ff8-4b3e-898f-bee1a9740bec",
+              "name": "snippet",
+              "value": "={{ ($json.contentSnippet || '').slice(0, 300) }}",
+              "type": "string"
+            },
+            {
+              "id": "a6b2fb49-a9d8-4fc8-bdc1-981d253a9829",
+              "name": "published",
+              "value": "={{ DateTime.fromISO($json.isoDate).setZone('Asia/Seoul').toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "0dddc07a-6f82-4110-b32d-604def4744cd",
+              "name": "source",
+              "value": "전자신문",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fc65eb05-9221-4cf0-a134-4aae12aba6a5",
+      "name": "전자신문 정리",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -368,
+        -128
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c593eeb9-3683-49f1-be52-fecb9f392310",
+      "name": "시험 버튼",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -848,
+        -128
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "ab9b45d3-5588-4504-91ac-73d756393b0d",
+      "name": "한 바구니로",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -80,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6b8631b1-680e-451d-8427-67644145e85c",
+              "leftValue": "={{ $json.tier }}",
+              "rightValue": "=0",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "667ba056-10da-443e-a682-8ea5ba3e825b",
+              "leftValue": "={{ $json.published }}",
+              "rightValue": "={{ $now.minus({ hours: 26 }).toISO() }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "733910be-1ca8-4334-a9ea-08ce7970cbbb",
+      "name": "버리는방",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        560,
+        -240
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "link",
+              "field2": "property_url"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "id": "4ccf6743-22fa-4928-943a-ff882c3cd425",
+      "name": "맞대서 빼기",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1072,
+        -224
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "NOTION_DATA_SOURCE_ID",
+          "mode": "list",
+          "cachedResultName": "AI 확장팩",
+          "cachedResultUrl": "https://www.notion.so/NOTION_DB"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "d8cc2d33-25b4-4a5f-886a-5d2de055d966",
+      "name": "스크랩북 펼치기",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        832,
+        -144
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "노션-코디세이"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "95b3b7bb-e690-4aa2-a574-8a4d4b85b4f7",
+              "name": "tier",
+              "value": "={{ (() => { const t = $json.title + ' ' + $json.snippet; const up = /출시|업데이트|새 기능|신기능|기능 추가|버전|강화|요금|가격|할인|세일|프로모션|비교/.test(t) && /챗GPT|ChatGPT|클로드|Claude|제미나이|Gemini|코파일럿|Copilot|GPT-\\d|수노|Suno|힉스필드|Higgsfield|드리미나|Dreamina|시댄스|Seedance|미드저니|Midjourney|클링|Kling|런웨이|Runway|소라|Sora|나노바나나|캡컷|CapCut|일레븐랩스|ElevenLabs/.test(t); const g1 = up || /(?<![A-Za-z])MCP(?![A-Za-z])/.test(t) || /플러그인|확장 프로그램|에이전트 스킬|클로드 스킬|AI 스킬|클로드 코드|코덱스/.test(t) || /Agent Skills|SKILL\\.md|\\b(plugin|connector|extension)s?\\b|Claude Code|Codex|Gemini CLI/i.test(t) || (/커넥터/.test(t) && /AI|챗GPT|클로드|제미나이|에이전트/.test(t)) || /(?<!업|리|소프트 )스킬(?!업)/.test(t); if (g1) return 1; const g2 = (/연동|연결|통합/.test(t) && /챗GPT|ChatGPT|클로드|Claude|제미나이|Gemini|코파일럿|Copilot/.test(t)) || /에이전트/.test(t); return g2 ? 2 : 0; })() }}",
+              "type": "number"
+            },
+            {
+              "id": "3071231b-4c72-43e2-855d-4ba78add6210",
+              "name": "keyword",
+              "value": "={{ ((($json.title + ' ' + $json.snippet).match(/출시|업데이트|새 기능|신기능|기능 추가|버전|강화|할인|세일|프로모션|요금|가격|비교|Agent Skills|SKILL\\.md|MCP|플러그인|커넥터|확장 프로그램|스킬|plugin|connector|extension|Claude Code|클로드 코드|Codex|코덱스|Gemini CLI|에이전트|연동|연결|통합/i)) || [''])[0] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "6316f1e8-d158-4cc9-988f-81844fbdc74c",
+      "name": "스티커 붙이기",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        320,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "tier"
+            },
+            {
+              "fieldName": "published",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "221cbc3e-463d-40c7-a147-7ea670285646",
+      "name": "줄세우기",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        -848,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 5
+      },
+      "id": "934c0c0d-bd54-4c75-95f7-754024440fcd",
+      "name": "5개만",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -608,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6b08556c-9f36-4b4e-95de-2e0c8d1936ad",
+              "leftValue": "={{ $json.link }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "fa5a553b-e62f-4f42-b147-409e170db069",
+      "name": "기사 있나",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -368,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "239b2732-8f66-457c-848e-e22fa842402a",
+      "name": "봉투에 담기",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=나는 AI 확장 도구 소식을 받아, 내 관심사와 어떻게 연결되는지 평가해 보고, 연결되면 내가 자주 쓰는 클로드와 챗지피티에 맞게 (반복 빼고 구멍 메우고) 바꿔서 설치한다.\n쓸모 있는 기사(먼저 고를 순서): 1) 새 버전 출시와 가장 크게 달라진 점 2) 기존 도구에 새로 생긴 기능, AI끼리 비교·평가 3) 요금·한도·할인 변화. 투자·실적·인증·인사 같은 회사 소식은 아니다.\n여러 개가 쓸모 있으면 내 관심사(영상과 음악과 글 등 창작 콘텐츠 제작)와 가까운 것을 먼저, 그다음 클로드 위주로 고른다.\n\n아래 후보 기사 중 위 기준에 가장 맞는 기사 1개를 골라.\n답은 JSON 하나로만 해. 모양: {\"pick\": 번호, \"reason\": \"고른 이유 한 줄\"}\npick은 아래 목록의 번호 숫자 하나야.\n\n후보 기사:\n{{ $json.data.map((a, i) => (i + 1) + '. ' + a.title + '\\n' + a.body).join('\\n\\n') }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "e54f7d09-0ad5-4a99-8116-4729e3e26bdb",
+      "name": "AI 고르기",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        192
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "제미나이-무료키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "86fd6981-5e97-40d2-9533-9a84c63811ba",
+              "name": "pick",
+              "value": "={{ JSON.parse($json.content.parts[0].text).pick }}",
+              "type": "number"
+            },
+            {
+              "id": "be0eb8b8-b5a2-4e88-85eb-d35ff3264aec",
+              "name": "reason",
+              "value": "={{ JSON.parse($json.content.parts[0].text).reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9a0a8589-d9f5-44b6-8450-84fc9bee78f7",
+      "name": "답 읽기",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "05eef46a-679a-4244-8d89-b1396cab753d",
+              "leftValue": "={{ $json.pick }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "8e5a138e-0955-4bda-a6d2-c053950ab101",
+              "leftValue": "={{ $json.pick }}",
+              "rightValue": "={{ $('봉투에 담기').item.json.data.length }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "48169b68-2092-47db-85b3-cfb025d5ebbf",
+      "name": "번호 맞나?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        912,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "10a4e8fd-881b-4c1d-9ddf-9d2d980ecd8e",
+              "name": "title",
+              "value": "={{ $('봉투에 담기').item.json.data[$json.pick - 1].title }}",
+              "type": "string"
+            },
+            {
+              "id": "e4b983ec-def6-44a5-83fb-34b0941f8cb8",
+              "name": "link",
+              "value": "={{ $('봉투에 담기').item.json.data[$json.pick - 1].link }}",
+              "type": "string"
+            },
+            {
+              "id": "993c5c28-0c19-4581-8bef-00806eafcf65",
+              "name": "body",
+              "value": "={{ $('봉투에 담기').item.json.data[$json.pick - 1].body }}",
+              "type": "string"
+            },
+            {
+              "id": "ac420131-065c-4e0d-94c8-24b2e63444e5",
+              "name": "published",
+              "value": "={{ $('봉투에 담기').item.json.data[$json.pick - 1].published }}",
+              "type": "string"
+            },
+            {
+              "id": "5668d76c-ca2d-413b-a2c0-128435a8bdb2",
+              "name": "source",
+              "value": "={{ $('봉투에 담기').item.json.data[$json.pick - 1].source }}",
+              "type": "string"
+            },
+            {
+              "id": "dabfb781-c10d-4731-a724-87d0dbda0d7d",
+              "name": "keyword",
+              "value": "={{ $('봉투에 담기').item.json.data[$json.pick - 1].tier }}군 · {{ $('봉투에 담기').item.json.data[$json.pick - 1].keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "7944dac9-69a9-4f77-9768-d66ce04343a7",
+              "name": "reason",
+              "value": "={{ $json.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "db4964b9-a82a-41cb-b8e9-9bc89267bf35",
+      "name": "고른 기사 꺼내기",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1136,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=아래 기사를 세 줄로 요약해.\n1줄: 무엇인지와 어디에 쓰는지\n2줄: 어떤 제품에서 쓰는지와 바로 쓸 수 있는지\n3줄: 이전과 달라진 점\n말투: 명사로 끝내기\n기사에 없는 건 지어내지 않기. 없으면 '미기재'라고 쓰기.\n세 줄만 쓰고, 머리말·번호·빈 줄은 넣지 마.\n\n기사 제목: {{ $json.title }}\n기사 본문: {{ $json.body }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "d70745a1-f52e-4762-86f7-91e2a9dc5496",
+      "name": "AI 요약",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -848,
+        720
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "제미나이-무료키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af948f58-66ad-4b14-b605-2d09f2530463",
+              "name": "summary",
+              "value": "={{ ($json.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').split('\\n').map(s => s.trim()).filter(s => s).slice(0, 3).join('\\n') }}",
+              "type": "string"
+            },
+            {
+              "id": "587ebd39-95d5-4f41-a234-3b3b6f2e960b",
+              "name": "title",
+              "value": "={{ $('고른 기사 꺼내기').item.json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "02584181-d613-4448-90aa-11a6ab804490",
+              "name": "link",
+              "value": "={{ $('고른 기사 꺼내기').item.json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "274d2ed7-a9bc-44d6-a72f-b964a114ea2d",
+              "name": "published",
+              "value": "={{ $('고른 기사 꺼내기').item.json.published }}",
+              "type": "string"
+            },
+            {
+              "id": "e6f4633f-feb0-4586-8362-aefd0eeb5255",
+              "name": "source",
+              "value": "={{ $('고른 기사 꺼내기').item.json.source }}",
+              "type": "string"
+            },
+            {
+              "id": "8e90282d-0db8-41b5-9059-9939ed787d96",
+              "name": "keyword",
+              "value": "={{ $('고른 기사 꺼내기').item.json.keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "99733b06-5058-4755-b124-3c661721f3ee",
+              "name": "reason",
+              "value": "={{ $('고른 기사 꺼내기').item.json.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dd56a5ec-5bf2-4654-8069-935703fb79c5",
+      "name": "3줄 다듬기",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -448,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "f05b609c-519e-4d97-b8ce-1b6710478cfe",
+              "leftValue": "={{ $json.summary }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "37b0a9e9-1f0a-482d-ad0d-9f771fd02d99",
+      "name": "요약 있나?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -240,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "NOTION_DATA_SOURCE_ID",
+          "mode": "list",
+          "cachedResultName": "AI 확장팩",
+          "cachedResultUrl": "https://www.notion.so/NOTION_DB"
+        },
+        "title": "={{ $json.title }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json.summary }}"
+            },
+            {
+              "key": "URL|url",
+              "urlValue": "={{ $json.link }}"
+            },
+            {
+              "key": "Published|date",
+              "date": "={{ $json.published }}",
+              "timezone": "Asia/Seoul"
+            },
+            {
+              "key": "Source|select",
+              "selectValue": "={{ $json.source }}"
+            },
+            {
+              "key": "Keyword|rich_text",
+              "textContent": "={{ $json.keyword }}"
+            },
+            {
+              "key": "Reason|rich_text",
+              "textContent": "={{ $json.reason }}"
+            },
+            {
+              "key": "Sentiment|select",
+              "selectValue": "={{ $json.sentiment }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f6364f19-bf24-44d0-ae4a-4143ae6d915b",
+      "name": "노션에 붙이기",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        912,
+        704
+      ],
+      "credentials": {
+        "notionApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "노션-코디세이"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "4e3eb04f-a9be-4670-946c-bf55c8ca602b",
+      "name": "끝 : 저장됨",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        704
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "요약 비었음"
+      },
+      "id": "7c3ded39-4bfd-49f9-8956-d397de91f35c",
+      "name": "실패: 요약 비었음",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        912
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "AI가 후보에 없는 번호를 냄"
+      },
+      "id": "61bc4711-062b-472e-b991-02256be46646",
+      "name": "실패: 고르기 이상",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        400
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "ac2b90a7-1adb-4b80-8c91-0a78658683cc",
+      "name": "끝: 오늘 해당 없음",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=아래 기사가 긍정 뉴스인지 부정 뉴스인지 판단해.\n부정: 보안 구멍·개인정보 유출, 서비스·기능 종료·중단, 가격 인상·유료 전환, 출시 연기·취소, 소송·규제·사용 금지, 기대보다 나쁜 성능 평가\n그 밖은 긍정. 애매하면 긍정.\n답은 '긍정' 또는 '부정' 한 단어만 써.\n\n기사 제목: {{ $('고른 기사 꺼내기').item.json.title }}\n기사 본문: {{ $('고른 기사 꺼내기').item.json.body }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        704
+      ],
+      "id": "5f5bf882-fd92-454f-ad22-1301bd6f359b",
+      "name": "AI 감성",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CREDENTIAL_ID",
+          "name": "제미나이-무료키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify({ ...$('3줄 다듬기').item.json, sentiment: (($json.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').includes('부정')) ? '부정' : '긍정' }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        704
+      ],
+      "id": "9de3c7ae-98eb-4b3c-b9e2-2e089446f225",
+      "name": "감성 읽기"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "매일 8시": {
+      "main": [
+        [
+          {
+            "node": " AI타임스 읽기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "전자신문 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " AI타임스 읽기": {
+      "main": [
+        [
+          {
+            "node": "AI타임스 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI타임스 정리": {
+      "main": [
+        [
+          {
+            "node": "한 바구니로",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "전자신문 읽기": {
+      "main": [
+        [
+          {
+            "node": "전자신문 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "전자신문 정리": {
+      "main": [
+        [
+          {
+            "node": "한 바구니로",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "시험 버튼": {
+      "main": [
+        [
+          {
+            "node": " AI타임스 읽기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "전자신문 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "한 바구니로": {
+      "main": [
+        [
+          {
+            "node": "스티커 붙이기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "버리는방": {
+      "main": [
+        [
+          {
+            "node": "맞대서 빼기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "스크랩북 펼치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "맞대서 빼기": {
+      "main": [
+        [
+          {
+            "node": "줄세우기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "스크랩북 펼치기": {
+      "main": [
+        [
+          {
+            "node": "맞대서 빼기",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "스티커 붙이기": {
+      "main": [
+        [
+          {
+            "node": "버리는방",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "줄세우기": {
+      "main": [
+        [
+          {
+            "node": "5개만",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5개만": {
+      "main": [
+        [
+          {
+            "node": "기사 있나",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "기사 있나": {
+      "main": [
+        [
+          {
+            "node": "봉투에 담기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "끝: 오늘 해당 없음",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "봉투에 담기": {
+      "main": [
+        [
+          {
+            "node": "AI 고르기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 고르기": {
+      "main": [
+        [
+          {
+            "node": "답 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "답 읽기": {
+      "main": [
+        [
+          {
+            "node": "번호 맞나?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "번호 맞나?": {
+      "main": [
+        [
+          {
+            "node": "고른 기사 꺼내기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "실패: 고르기 이상",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "고른 기사 꺼내기": {
+      "main": [
+        [
+          {
+            "node": "AI 요약",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 요약": {
+      "main": [
+        [
+          {
+            "node": "3줄 다듬기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3줄 다듬기": {
+      "main": [
+        [
+          {
+            "node": "요약 있나?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "요약 있나?": {
+      "main": [
+        [
+          {
+            "node": "AI 감성",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "실패: 요약 비었음",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "노션에 붙이기": {
+      "main": [
+        [
+          {
+            "node": "끝 : 저장됨",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 감성": {
+      "main": [
+        [
+          {
+            "node": "감성 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "감성 읽기": {
+      "main": [
+        [
+          {
+            "node": "노션에 붙이기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Seoul",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "ERROR_WORKFLOW_ID"
+  },
+  "versionId": "VERSION_ID",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "INSTANCE_ID"
+  },
+  "nodeGroups": [],
+  "id": "WORKFLOW_ID",
+  "tags": []
+}

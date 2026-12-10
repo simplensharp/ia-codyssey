@@ -16,3 +16,4 @@
 - [main_course/](main_course/) — 본과정 미션
   - [mission1](main_course/mission1/) — 스킬 감별사 (모델 비교와 페르소나 프롬프트 설계)
   - [mission2](main_course/mission2/) — 개취존중 10초 광고 (이미지·영상·오디오 생성과 스토리보드)
+  - [mission4-2](main_course/mission4-2/) — AI 신상 레이더 (n8n 뉴스 요약 자동화)
