@@ -15,6 +15,7 @@
 | [workflow-guide.md](workflow-guide.md) | 단계별 역할과 연결 구조 (산출물 1) |
 | [workflow_structure.png](workflow_structure.png) | n8n 워크플로우 구조 화면 (산출물 1) |
 | [notion_db_result.png](notion_db_result.png) | 노션 데이터베이스 저장 결과 (산출물 2) |
+| [execution_history.png](execution_history.png) | 예약 자동 실행 기록 (n8n Executions) |
 | [workflow_export.json](workflow_export.json) | n8n 워크플로우 내보내기 · 노션 표 번호·연결 키 번호는 가림 (선택) |
 | [workflow_error_alert.json](workflow_error_alert.json) | 고장 알림 워크플로우 내보내기 · 받는 메일 주소는 가림 (선택) |
 | 코랩세션리포트.md | 코랩 세션 뒤 추가 |
@@ -173,6 +174,11 @@ pick은 아래 목록의 번호 숫자 하나야.
 | 12/9 08:00 | **새 기준 첫 예약 자동 실행** | 1군 · 비교 「오퍼스 5.5 …」 · 첫 부정 |
 | 12/9 18:49 | 고장 알림 메일 | 견본 오류로 메일 도착 |
 | 12/10 08:00 | **세 번째 예약 자동 실행** | 1군 · 버전 「앤트로픽 연구원, 클로드로 수학 난제…」 · 긍정 |
+
+![n8n 실행 기록](execution_history.png)
+
+- n8n Executions 화면. 플라스크 표시가 없는 줄(12/8 · 12/9 · 12/10 08:00)은 예약 자동 실행, 플라스크 표시가 있는 줄은 시험 버튼 실행
+- 오른쪽 캔버스는 12/10 08:00 실행 당시 버전(v7)이라 구간 메모 이름이 지금과 다름
 
 ## 한계
 
