@@ -4,7 +4,6 @@
 
 - **입력:** AI타임스 · 전자신문 RSS (하루 약 100건)
 - **출력:** 노션 데이터베이스에 하루 1건 — 제목 · 세 줄 요약 · 원문 링크 · 발행일시 · 고른 이유 · 감성 딱지
-- **노션 보기:** https://light-pufferfish-fef.notion.site/42e411dc1e138198b0f5f9dc30c0be90
 
 ![워크플로우 구조](workflow_structure.png)
 
@@ -13,7 +12,7 @@
 ## 제출 문서
 - [workflow-guide.md](workflow-guide.md) — 단계별 역할과 연결 구조 (산출물 1)
 - [workflow_structure.png](workflow_structure.png) — n8n 워크플로우 구조 화면 (산출물 1)
-- [notion_db_result.png](notion_db_result.png) — 노션 데이터베이스 저장 결과 (산출물 2)
+- [notion_db_result.png](notion_db_result.png) — 노션 데이터베이스 저장 결과 (산출물 2) · [노션 공개 페이지](https://light-pufferfish-fef.notion.site/42e411dc1e138198b0f5f9dc30c0be90)
 - README.md — 작업 과정 · 주제 필터링 기준 · 에러 처리 정책과 선택 이유 (산출물 3)
 - 코랩세션리포트.md — 코랩 세션 뒤 추가
 
