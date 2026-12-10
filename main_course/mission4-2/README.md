@@ -17,6 +17,12 @@
 - README.md — 작업 과정 · 주제 필터링 기준 · 에러 처리 정책과 선택 이유 (산출물 3)
 - 코랩세션리포트.md — 코랩 세션 뒤 추가
 
+## 발표 자료
+
+[![코랩 세션 발표 표지](presentation_cover.png)](presentation.pdf)
+
+- [presentation.pdf](presentation.pdf) — 코랩 세션 발표 16장 · 설계 포인트 → 리포트 순서 → 버전 2 · 표지를 눌러도 열림
+
 ## 사용한 도구
 
 <details>
@@ -248,5 +254,7 @@ pick은 아래 목록의 번호 숫자 하나야.
 | `workflow_structure.png` | 워크플로우 구조 화면 |
 | `notion_db_result.png` | 노션 저장 결과 |
 | `execution_history.png` | 예약 자동 실행 기록 (n8n Executions) |
+| `presentation.pdf` | 코랩 세션 발표 자료 |
+| `presentation_cover.png` | README용 발표 표지 그림 |
 | `workflow_export.json` | 워크플로우 내보내기 · 노션 표 번호 · 연결 키 번호 가림 (선택) |
 | `workflow_error_alert.json` | 고장 알림 워크플로우 내보내기 · 받는 메일 주소 가림 (선택) |
