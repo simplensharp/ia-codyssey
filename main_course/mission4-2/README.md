@@ -20,7 +20,7 @@
 
 [![6구간 구성 · 단계별 노드](presentation_cover.png)](presentation.pdf)
 
-- [presentation.pdf](presentation.pdf) — 코랩 세션 발표 16장 (위 그림은 8쪽) · 설계 포인트 → 리포트 순서 → 버전 2 · 표지를 눌러도 열림
+- [presentation.pdf](presentation.pdf) — 코랩 세션 발표 16장 (위 그림은 8쪽) · 설계 포인트 → 리포트 순서 → 버전 2 · 그림을 눌러도 열림
 
 ## 사용한 도구
 
