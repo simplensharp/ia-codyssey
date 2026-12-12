@@ -14,7 +14,7 @@
 - [workflow_structure.png](workflow_structure.png) — n8n 워크플로우 구조 화면 (산출물 1)
 - [notion_db_result.png](notion_db_result.png) — 노션 데이터베이스 저장 결과 (산출물 2) · [노션 공개 페이지](https://light-pufferfish-fef.notion.site/42e411dc1e138198b0f5f9dc30c0be90)
 - README.md — 작업 과정 · 주제 필터링 기준 · 에러 처리 정책과 선택 이유 (산출물 3)
-- 코랩세션리포트.md — 코랩 세션 뒤 추가
+- [코랩세션리포트.md](코랩세션리포트.md) — 코랩 세션에서 조원과 비교하며 채운 질문지
 
 ## 발표 자료
 
