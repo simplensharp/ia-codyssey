@@ -1,0 +1,696 @@
+{
+  "name": "이번 주 AI 툴 · A 매일 모으기",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 이번 주 AI 툴 · A 매일 모으기\n유튜버 10명(해외 5 · 국내 5)의 새 영상을 매일 노션 「AI 툴 원재료」에 쌓는다. 새 영상이 있는 날만 제미나이가 하루 한 번 도구 이름과 한 줄 요약을 붙인다.",
+        "height": 180,
+        "width": 1460,
+        "color": 7
+      },
+      "id": "87f3757f-5859-48e3-9d93-e02b19e2a42f",
+      "name": "머리말",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5600,
+        1648
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 01 · 채널 영상 모으기\n매일 7시, 유튜버 10명 RSS에서 영상 목록을 읽는다. AI는 쓰지 않는다. 한 편도 못 받으면(유튜브 503 등) 멈추고 고장 알림. 같은 시각에 노션 「AI 툴 원재료」도 한 번 읽어 둔다(원재료 펼치기).",
+        "height": 460,
+        "width": 1460,
+        "color": 5
+      },
+      "id": "2e83b492-df0b-453d-9e71-fc633f1b21ed",
+      "name": "구간 01 · 채널 영상 모으기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5600,
+        1856
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 02 · 새 영상만 고르기\n최근 26시간 영상만 남기고, 노션에 이미 있는 영상은 뺀다. 새 영상이 없으면 여기서 끝.",
+        "height": 460,
+        "width": 1460,
+        "color": 3
+      },
+      "id": "37c254bc-959c-4b66-a761-5a9c640ec70e",
+      "name": "구간 02 · 새 영상만 저장",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5600,
+        2368
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "f5803381-e8ca-4987-8bfb-9147381b8c77",
+      "name": "매일 7시",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        5680,
+        1984
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "6efdcfa0-9ed1-4be9-bef1-f990dee0f341",
+      "name": "시험 버튼",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        5680,
+        2176
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "874d17b6-a162-407f-8f89-6171aac82767",
+              "name": "channels",
+              "value": "[{\"channel\": \"Matt Wolfe\", \"region\": \"해외\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g\"}, {\"channel\": \"Matthew Berman\", \"region\": \"해외\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UCawZsQWqfGSbCI5yjkdVkTA\"}, {\"channel\": \"The AI Advantage\", \"region\": \"해외\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UCHhYXsLBEVVnbvsq57n1MTQ\"}, {\"channel\": \"AI Explained\", \"region\": \"해외\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw\"}, {\"channel\": \"Nate Herk\", \"region\": \"해외\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UC2ojq-nuP8ceeHqiroeKhBA\"}, {\"channel\": \"조코딩\", \"region\": \"국내\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UCQNE2JmbasNYbjGAcuBiRRg\"}, {\"channel\": \"알린 ALINN\", \"region\": \"국내\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UCf9yTGvaf5HL8CCPxIanENg\"}, {\"channel\": \"성공지식백과\", \"region\": \"국내\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UC-SyuGFlZXpGdR7WszgYBhw\"}, {\"channel\": \"스마트대디\", \"region\": \"국내\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UC4vqrtRN8czAExGz-J0p2GQ\"}, {\"channel\": \"시민개발자 구씨\", \"region\": \"국내\", \"feed\": \"https://www.youtube.com/feeds/videos.xml?channel_id=UCDLlMjELbrJdETmSiAB68AA\"}]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "31bd1e08-90b5-4210-b09e-0ea14d57a785",
+      "name": "채널 목록",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        5984,
+        1984
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "channels",
+        "options": {}
+      },
+      "id": "fb537f04-eb9b-4cc6-9a67-07db4f70c72b",
+      "name": "채널 하나씩",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        6288,
+        1984
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feed }}",
+        "options": {}
+      },
+      "id": "f3a47760-326e-4114-b905-8ce5e1a27ae8",
+      "name": "RSS 읽기",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        6576,
+        1984
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "83365569-9da5-46f0-9a38-2e091af2b1bf",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "c862a374-b519-4c97-a1af-54873e94c01a",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "043a58ba-a2df-4fdf-bf63-1460b15bb668",
+              "name": "published",
+              "value": "={{ $json.isoDate }}",
+              "type": "string"
+            },
+            {
+              "id": "a5d44686-0dbf-4911-b94f-bcc9153dc687",
+              "name": "channel",
+              "value": "={{ $('채널 하나씩').item.json.channel }}",
+              "type": "string"
+            },
+            {
+              "id": "dc7405ab-bc75-4c20-bffa-ed60c49cecdc",
+              "name": "region",
+              "value": "={{ $('채널 하나씩').item.json.region }}",
+              "type": "string"
+            },
+            {
+              "id": "d367377a-d34d-4d6f-90f9-39078c3981a0",
+              "name": "desc",
+              "value": "={{ String($json.contentSnippet || $json.content || '').slice(0, 300) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "eda53087-d9de-48c3-9ecf-952828a4f0c9",
+      "name": "영상 정리",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        6880,
+        1984
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "23145eee-0e62-4a24-ba7d-e796acff67a6",
+              "leftValue": "={{ $json.published }}",
+              "rightValue": "={{ $now.minus({ hours: 26 }).toISO() }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "1a64c6a0-45e0-45c1-a3b2-cc110456ae35",
+      "name": "최근 26시간만",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        5680,
+        2480
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "435411dc-1e13-80a6-8067-000b9ee92591",
+          "mode": "list",
+          "cachedResultName": "AI 툴 원재료",
+          "cachedResultUrl": "https://app.notion.com/p/435411dc1e1380aea450db1a8b6b9c9a"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "8e4dc3f4-d420-4d16-af1f-3f80419a8811",
+      "name": "원재료 펼치기",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        5984,
+        2176
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "notionApi": {
+          "id": "oYSmX37PqVvvm6X2",
+          "name": "노션-코디세이"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "advanced": true,
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "link",
+              "field2": "property_url"
+            }
+          ]
+        },
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "options": {}
+      },
+      "id": "d4821499-37a7-4189-b6e2-04eb27e68ab9",
+      "name": "저장된 영상 빼기",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        5984,
+        2496
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2a567603-a73f-47e0-9975-126e47335e44",
+              "leftValue": "={{ $json.link }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "c5d792c0-0970-4f4d-b0b8-0d50871c7624",
+      "name": "새 영상 있나",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        6288,
+        2496
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "435411dc-1e13-80a6-8067-000b9ee92591",
+          "mode": "list",
+          "cachedResultName": "AI 툴 원재료",
+          "cachedResultUrl": "https://app.notion.com/p/435411dc1e1380aea450db1a8b6b9c9a"
+        },
+        "title": "={{ $json.title }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "URL|url",
+              "urlValue": "={{ $json.link }}"
+            },
+            {
+              "key": "Channel|select",
+              "selectValue": "={{ $json.channel }}"
+            },
+            {
+              "key": "Region|select",
+              "selectValue": "={{ $json.region }}"
+            },
+            {
+              "key": "Published|date",
+              "date": "={{ $json.published }}",
+              "timezone": "Asia/Seoul"
+            },
+            {
+              "key": "Tools|rich_text",
+              "textContent": "={{ $json.tools }}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json.summary }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "03e4adbb-65cf-422a-90b7-bbcb390bc02e",
+      "name": "원재료에 저장",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        6576,
+        3008
+      ],
+      "credentials": {
+        "notionApi": {
+          "id": "oYSmX37PqVvvm6X2",
+          "name": "노션-코디세이"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "54acc796-2a6d-4e86-92b0-57b6b028973c",
+      "name": "끝: 저장됨",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        6880,
+        3008
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "492d2932-e45e-453e-9b31-3f7a02fd4d28",
+      "name": "끝: 새 영상 없음",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        6592,
+        2688
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 03 · 하루 요약 붙여 저장\n새 영상을 한 봉투에 담아 제미나이가 하루 한 번 영상마다 도구 이름과 한 줄 요약을 쓰고, 노션에 함께 저장한다.",
+        "height": 460,
+        "width": 1460,
+        "color": 6
+      },
+      "id": "4c69c836-dfdd-4868-975d-db9b50db601c",
+      "name": "구간 03 · 하루 요약 붙여 저장",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        5600,
+        2880
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "b06e97c0-b343-4a38-b93c-5abb14dfc4a5",
+      "name": "새 영상 봉투에",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        5680,
+        3008
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=아래는 AI 도구 유튜버들이 새로 올린 영상 목록이야. 영상마다 다룬 AI 도구 이름과 한 줄 요약을 써 줘.\n- 도구 이름은 회사가 아니라 제품 단위로 써. (예: \"Claude\"가 아니라 \"Claude 캔바 연동\")\n- 한 영상에 도구가 여러 개 나오면 모두 적어.\n- 한 줄 요약은 명사형으로 써. (예: \"나노바나나 3 SVG 생성 기능 소개\")\n- AI 도구와 상관없는 영상(유튜버 근황, 강의 홍보 등)은 도구 이름을 \"해당 없음\"으로 써.\n\n답은 JSON 하나로만 해. 모양: {\"videos\": [{\"no\": 번호, \"tools\": [\"도구 이름\"], \"summary\": \"한 줄 요약\"}]}\nno는 아래 목록의 번호 숫자야. 다룬 도구가 없으면 tools는 [] 로 둬.\n\n영상 목록:\n{{ $json.data.map((v, i) => (i + 1) + '. [' + v.region + '] ' + v.channel + ' — ' + v.title + (v.desc ? '\\n   설명: ' + v.desc.replace(/\\s+/g, ' ') : '')).join('\\n') }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "b35c68e8-6c3e-4983-acee-2f547033fd9a",
+      "name": "제미나이 하루 요약",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        5984,
+        3008
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hympAKhuGuWFbqz7",
+          "name": "제미나이-무료키"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 제미나이 답(JSON)을 영상 번호에 맞춰 붙인다. 답이 깨지면 빈 칸으로 저장을 계속한다.\nconst vids = $('새 영상 봉투에').first().json.data;\nlet res = [];\ntry {\n  const t = String((($input.first().json.content?.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('')).replace(/^```(json)?\\s*|\\s*```$/g, '');\n  res = JSON.parse(t).videos || [];\n} catch (e) { res = []; }\nconst byNo = {};\nfor (const r of res) byNo[Number(r.no)] = r;\nreturn vids.map((v, i) => {\n  const r = byNo[i + 1] || {};\n  return { json: { ...v, tools: (r.tools || []).join(', '), summary: r.summary || '' } };\n});"
+      },
+      "id": "fbcfdd19-2b9b-4221-a406-e5e804f61950",
+      "name": "요약 붙이기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6288,
+        3008
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 10명 RSS에서 영상을 한 편이라도 받았는지 본다. 한 편도 없으면 유튜브가 막은 것(503 등)으로 보고 멈춘다 → 「고장 알림」 메일.\n// (받긴 했는데 전부 이미 저장된 날은 정상 — 뒤의 「새 영상 있나」가 조용히 끝낸다)\nconst items = $input.all();\nconst got = items.filter(i => i.json.link);\nif (got.length === 0) {\n  throw new Error('수집 실패: 유튜버 10명 RSS에서 영상을 한 편도 받지 못했어요 (유튜브 503 등)');\n}\nreturn items;"
+      },
+      "id": "3954cf38-02d6-4bb1-a63d-987ab63729e5",
+      "name": "받은 영상 있나",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6880,
+        2176
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "매일 7시": {
+      "main": [
+        [
+          {
+            "node": "채널 목록",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "원재료 펼치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "시험 버튼": {
+      "main": [
+        [
+          {
+            "node": "채널 목록",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "원재료 펼치기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "채널 목록": {
+      "main": [
+        [
+          {
+            "node": "채널 하나씩",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "채널 하나씩": {
+      "main": [
+        [
+          {
+            "node": "RSS 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS 읽기": {
+      "main": [
+        [
+          {
+            "node": "영상 정리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "영상 정리": {
+      "main": [
+        [
+          {
+            "node": "받은 영상 있나",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "원재료에 저장": {
+      "main": [
+        [
+          {
+            "node": "끝: 저장됨",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "최근 26시간만": {
+      "main": [
+        [
+          {
+            "node": "저장된 영상 빼기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "원재료 펼치기": {
+      "main": [
+        [
+          {
+            "node": "저장된 영상 빼기",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "저장된 영상 빼기": {
+      "main": [
+        [
+          {
+            "node": "새 영상 있나",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "새 영상 있나": {
+      "main": [
+        [
+          {
+            "node": "새 영상 봉투에",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "끝: 새 영상 없음",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "새 영상 봉투에": {
+      "main": [
+        [
+          {
+            "node": "제미나이 하루 요약",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "제미나이 하루 요약": {
+      "main": [
+        [
+          {
+            "node": "요약 붙이기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "요약 붙이기": {
+      "main": [
+        [
+          {
+            "node": "원재료에 저장",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "받은 영상 있나": {
+      "main": [
+        [
+          {
+            "node": "최근 26시간만",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "ZlKpguPI1iNNi47Y",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "284a8e26-33fd-43da-b352-5c275d7bc87b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d22ea581d4d06fd2ea5a0b461c4c4fff4f64123d0665c6eed50870031d20886e"
+  },
+  "nodeGroups": [],
+  "id": "1e63L8I2Sm01pWrr",
+  "tags": []
+}

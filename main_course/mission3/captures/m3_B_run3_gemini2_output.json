@@ -1,0 +1,120 @@
+[
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "영상이 다루는 AI 도구인 **GPT-6.3 Astra**에 대한 요약입니다.\n\n---\n\n### **1. 이 기능이 무엇인지 한 줄 소개**\n* 코딩, 시각 디자인, 전문 업무 전반에서 새로운 기준을 세우며 멀티모달 이해 능력이 대폭 향상된 최신 AI 모델입니다.\n\n---\n\n### **2. 실제로 쓰는 장면**\n* 영상, 음성 기록, 또는 펜 끝의 미세한 움직임만으로도 숨겨진 손글씨 메시지나 3D 그래픽을 역으로 추적해 순식간에 구현해 내는 모습을 보여줍니다.\n\n---\n\n### **3. 유튜버의 솔직한 평가**\n* **좋은 점:** 이전 모델이나 경쟁사 제품에 비해 성능은 비슷하거나 압도적이면서도 비용은 훨씬 저렴하여 가성비가 매우 뛰어납니다.\n* **아쉬운 점:** 종합 점수 측면에서 경쟁 모델(Claude 등)과 비교했을 때 압도적인 1위는 아니며, 사용량이 급증할 때 간혹 속도가 느려질 수 있습니다.",
+              "thoughtSignature": "EqMBCqABAVjVB3vAGHsd4o9qJaMmo7bZD3K9DIv33lwNrmL2vcXjOw4jqkPOQaHkWLbtdmK9ddfwHkma/4pyIpSu6B/cZHH0aAe6hV6ZfSYVpl2EgV/IXR3GqX89zOku/G5stwzO2NjclaRSnRbe6phOjIm7rolUM6jjouOeCPqM6cVXChSpEDIpH+QJmDcQadi0nYN9YdcmmfMYnbLQeXXk9LO4ow=="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 705412,
+      "candidatesTokenCount": 246,
+      "totalTokenCount": 705658,
+      "promptTokensDetails": [
+        {
+          "modality": "VIDEO",
+          "tokenCount": 705345
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 67
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "dfgga9C9M56K7M8PmNuakA4"
+  },
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "요청하신 내용을 바탕으로, 영상에서 다룬 AI 도구(Google Gemini의 'Demolab' 오픈소스와 Higgsfield)에 대한 요약입니다.\n\n---\n\n### 1. 이 기능이 무엇인지 한 줄 소개\n* **구글 제미나이의 'Demolab'(나노 바나나 3 기반) 오픈소스:** 사진 한 장을 여러 물체 조각(SVG)으로 쪼개고 깊이감을 주어(2.5D 패럴랙스 효과), 상호작용하는 3D 웹사이트를 쉽게 만들 수 있는 도구입니다.\n\n### 2. 실제로 쓰는 장면 하나\n* **MCP 툴 연동 및 프롬프트 입력:** Claude 등 AI 에이전트에 Higgsfield(힉스필드) 도구를 연결한 후, 깃허브에서 복사한 `demolab` 설치 명령어를 입력하고 원하는 사이트 콘셉트(예: 캐나다 밴프의 하루)를 프롬프트로 지시하면 AI가 레이아웃 계획부터 SVG 이미지 조각 생성 및 웹사이트 조립까지 자동으로 진행합니다.\n\n### 3. 유튜버의 솔직한 평가\n* **좋은 점:** 일반 이미지가 아닌 개별 오브젝트로 분리된 SVG를 자동으로 생성해 주어(예: 카누를 옮겨도 원래 호수 물결이 자연스럽게 남아있음), 초보자도 전문가 수준의 깊이감 있는 2.5D 패럴랙스 3D 웹사이트를 복잡한 후처리 없이 손쉽게 만들 수 있습니다.\n* **아쉬운 점:** SVG 이미지를 4K로 추출하려 할 때는 매번 실패하였고 최대 2K까지만 안정적으로 성공했으며, 가끔 산과 숲 레이어 사이에 원치 않는 빈 배경 띠가 생기는 등 세부적인 버그를 직접 수정해 주어야 하는 번거로움이 있습니다.",
+              "thoughtSignature": "EqMBCqABAVjVB3tERcW5qZryU+on3XGQAXOp/suP/MyuclMlW/r6g4L9v/fDAObucEVZ14pAbTqDG5RusAb91V2D6gGKTGOLBrxhpVU9W3uc8lbybmjSGRCMViheFImabqyKTa2ImgHpoofP3kKhKxus9w/ZCR/f4hFsjkYcGtxvlhEupH6GdH8o5Kji0rMmEqk7uw6U4dMhKOtASi5hmIgQQc0oJQ=="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 57038,
+      "candidatesTokenCount": 413,
+      "totalTokenCount": 57451,
+      "promptTokensDetails": [
+        {
+          "modality": "VIDEO",
+          "tokenCount": 56971
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 67
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "hPgga-HAM_L7xN8P8JTXqQc"
+  },
+  {
+    "error": {
+      "message": "Service unavailable - try again later or consider setting this node to retry automatically (in the node settings)",
+      "timestamp": 1797322901685,
+      "name": "NodeApiError",
+      "description": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+      "context": {},
+      "cause": {
+        "name": "AxiosError",
+        "message": "503 - \"{\\n  \\\"error\\\": {\\n    \\\"code\\\": 503,\\n    \\\"message\\\": \\\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\\\",\\n    \\\"status\\\": \\\"UNAVAILABLE\\\"\\n  }\\n}\\n\""
+      }
+    }
+  },
+  {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "영상에서 다룬 AI 도구에 대한 요약입니다.\n\n1. **이 기능이 무엇인지 한 줄 소개**\n   - Claude Code에서 구글의 멀티모달 모델(Gemini)을 활용해 영상/음성 분석과 이미지 생성 등 복잡한 작업을 연동하여 수행할 수 있는 기능입니다.\n\n2. **실제로 쓰는 장면 하나**\n   - 터미널(Claude Code)에서 `agy -p \"영상 분석해 줘\" --model gemini-4-neon-high` 같은 간단한 명령어를 입력하거나, 미리 설정해 둔 스킬 명령어를 통해 별도의 세션 이동 없이 구글 모델에 바로 작업을 요청하는 장면이 있습니다.\n\n3. **유튜버의 솔직한 평가**\n   - **좋은 점:** Claude Code의 강력한 에이전트 기능과 구글 Gemini의 뛰어난 멀티모달(영상, 음성, 이미지) 분석 능력을 결합하여 생산성을 극대화할 수 있습니다.\n   - **아쉬운 점:** 이미지 생성 시 서버 용량 부족(503 에러) 등으로 인해 간혹 실패하는 경우가 있어 이에 대한 재시도 로직이나 추가적인 시간 간격 설정이 필요합니다.",
+              "thoughtSignature": "EqQBCqEBAVjVB3vOargqlizk0O8KPKtob9tVwph4LVS4WGCxuVTcYf9ALKubxvLynxCD/fSIhWv3b8vp75Czquoi5SJ2YS1bbxbJXwckHcLwVCRMAttS+23ElRQnT6ZskbN8qp/mzjWGI2FO8JTIfGN7lxGJpC/zRh/ohidUHy5X0i+Ae1uaEaiBxvopVOfxukaiX8egWQnE6xaCKz4LDKxWjK+qYdU="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 89980,
+      "candidatesTokenCount": 263,
+      "totalTokenCount": 90243,
+      "promptTokensDetails": [
+        {
+          "modality": "VIDEO",
+          "tokenCount": 89913
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 67
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.5-flash-lite",
+    "responseId": "ovgga6vcM_GO28oP9db-OA"
+  }
+]

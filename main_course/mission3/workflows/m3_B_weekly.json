@@ -1,0 +1,673 @@
+{
+  "name": "이번 주 AI 툴 · B 주간 정리",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 이번 주 AI 툴 · B 주간 정리\n한 주 동안 겹쳐서 다룬 도구를 세어, 일요일 저녁 메일 한 통으로 보내고 노션 「AI 툴 주간 정리」에 남긴다. 제미나이 최대 9회.",
+        "height": 180,
+        "width": 1460,
+        "color": 7
+      },
+      "id": "77e719a9-0d22-4769-950d-f94cb22e1601",
+      "name": "머리말",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12000,
+        7168
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 01 · 한 주 재료 꺼내기\n일요일 20시, 노션 원재료에서 지난 7일 영상을 꺼내 한 봉투에 담는다.",
+        "height": 460,
+        "width": 1460,
+        "color": 5
+      },
+      "id": "9326a51a-bfb9-4fa7-8345-8c3ec24461ac",
+      "name": "구간 01 · 한 주 재료 꺼내기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12000,
+        7376
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 02 · 겹친 도구 세기\n제미나이 ①이 영상마다 적힌 도구 이름(없으면 제목)으로 같은 도구를 묶고, 코드가 해외·국내 수를 세어 딱지를 붙인다.",
+        "height": 460,
+        "width": 1460,
+        "color": 3
+      },
+      "id": "91a69687-9224-4e03-82d5-c6c0c2d12eca",
+      "name": "구간 02 · 겹친 도구 세기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12000,
+        7888
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 03 · 카드 글 쓰기\n묶음마다 대표 영상을 제미나이 ②가 영상째 요약하고, 제미나이 ③이 카드 글을 쓴다.",
+        "height": 460,
+        "width": 1460,
+        "color": 6
+      },
+      "id": "4ed06b58-135b-461a-8267-a2b9007afd40",
+      "name": "구간 03 · 카드 글 쓰기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12000,
+        8400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 구간 04 · 보내고 쌓기\n시안 D 틀에 끼워 메일로 보내고, 노션 주간 정리에 남긴다.",
+        "height": 460,
+        "width": 1460,
+        "color": 4
+      },
+      "id": "ade24481-c892-4e41-be2f-40ef0943ad14",
+      "name": "구간 04 · 보내고 쌓기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        12000,
+        8912
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 20
+            }
+          ]
+        }
+      },
+      "id": "90683d77-d95d-479c-a6d4-127f9ed5047a",
+      "name": "일요일 20시",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        12080,
+        7504
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d538d6d1-6276-46ac-b457-97505b2107b9",
+      "name": "시험 버튼",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        12080,
+        7696
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "435411dc-1e13-80a6-8067-000b9ee92591",
+          "mode": "list",
+          "cachedResultName": "AI 툴 원재료",
+          "cachedResultUrl": "https://app.notion.com/p/435411dc1e1380aea450db1a8b6b9c9a"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "aa6b30f7-891b-40cc-8bf5-80a368f1321a",
+      "name": "원재료 꺼내기",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        12384,
+        7504
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "notionApi": {
+          "id": "oYSmX37PqVvvm6X2",
+          "name": "노션-코디세이"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "cb8b5442-fadd-4159-883a-dbb235515793",
+              "leftValue": "={{ $json.property_published.start }}",
+              "rightValue": "={{ $now.minus({ days: 7 }).toISO() }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "0edfac34-fd76-48a9-bdc5-67cf8713dfc3",
+      "name": "지난 7일만",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        12688,
+        7504
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "0a54755f-5d9c-401c-aa9d-8d062e4de7ac",
+      "name": "한 봉투에",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        12976,
+        7504
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=아래는 이번 주 AI 도구 유튜버 영상 목록이야. 같은 도구를 다룬 영상끼리 묶어 줘.\n- 회사가 아니라 제품 단위로 묶어. (예: Claude Opus 5.5와 Claude Code는 따로)\n- 같은 제품이라도 기능이나 업데이트가 다르면 따로 묶는다.\n- 한 영상에 도구가 여러 개 나오면 그 영상을 도구마다 다 넣어.\n- 한글과 영어 표기만 다른 이름은 하나로 묶어. (예: 나노바나나와 Nano Banana)\n- 도구 메모와 요약까지 봐도 어떤 도구인지 알 수 없는 영상은 tool을 \"확인 필요\"로 해서 한 묶음에 모아.\n\n답은 JSON 하나로만 해. 모양: {\"headline\": \"이번 주를 한 줄로 요약한 제목\", \"groups\": [{\"tool\": \"도구 이름\", \"videos\": [번호, 번호]}]}\nheadline은 명사형 한 줄로 써. (예: \"○○ 출시\", \"○○ 기능 탑재\")\nvideos는 아래 목록의 번호 숫자야.\n\n영상 목록:\n{{ $json.data.map((v, i) => (i + 1) + '. [' + v.property_region + '] ' + v.property_channel + ' — ' + v.name + (v.property_tools ? ' | 도구: ' + v.property_tools : '') + (v.property_summary ? ' | 요약: ' + v.property_summary : '')).join('\\n') }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "6e8661f4-c64c-48ac-8597-6263d972dbfe",
+      "name": "제미나이① 도구 묶기",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        12080,
+        8016
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hympAKhuGuWFbqz7",
+          "name": "제미나이-무료키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 묶음마다 해외·국내 수를 세고 딱지를 붙인 뒤, 맨 위 규칙대로 줄 세운다. (규칙은 AI가 아니라 코드)\nconst videos = $('한 봉투에').first().json.data;\nconst groups = JSON.parse(($input.first().json.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('')).groups || [];\nconst out = [];\nfor (const g of groups) {\n  if (g.tool === '확인 필요' || g.tool === '해당 없음') continue;   // 끝내 모르는 영상은 메일에 안 넣음(노션 원재료엔 그대로 남음)\n  const vs = [...new Set(g.videos)].map(n => videos[n - 1]).filter(Boolean);\n  const ch = {};\n  for (const v of vs) ch[v.property_channel] = { channel: v.property_channel, region: v.property_region, link: v.property_url, title: v.name, summary: v.property_summary || '' };\n  const list = Object.values(ch);\n  const abroad = list.filter(c => c.region === '해외').length;\n  const korea = list.filter(c => c.region === '국내').length;\n  let tag = '지켜볼 것';\n  if ((abroad >= 1 && korea >= 1 && abroad + korea >= 3) || (abroad === 0 && korea >= 3)) tag = '지금 뜨는 것';   // 국내만 3명 이상도 지금 뜨는 것\n  else if (abroad >= 2 && korea === 0) tag = '곧 뜰 것';\n  out.push({ tool: g.tool, abroad, korea, total: abroad + korea, tag, channels: list, rep: list[0] });\n}\nconst rank = { '곧 뜰 것': 0, '지금 뜨는 것': 1, '지켜볼 것': 2 };   // 맨 위 = 아직 국내가 안 다룬 것\nout.sort((a, b) => rank[a.tag] - rank[b.tag] || b.total - a.total);\nreturn out.filter(o => o.total >= 2).slice(0, 4).map(json => ({ json }));"
+      },
+      "id": "fbcf5d08-1c10-4396-be21-9542b5aac783",
+      "name": "겹침 세기 · 딱지",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12384,
+        8016
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [ { file_data: { file_uri: $json.rep.link } }, { text: '이 영상이 다루는 AI 도구를 아래 순서로 요약해 줘.\\n1. 이 기능이 무엇인지 한 줄 소개\\n2. 실제로 쓰는 장면 하나 (예: 버튼 하나 누르면 끝)\\n3. 유튜버의 솔직한 평가 — 좋은 점 하나, 아쉬운 점 하나' } ] }] }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 15000
+            }
+          }
+        }
+      },
+      "id": "2aaf4a48-c6fd-4da1-96dc-4216e39ca94b",
+      "name": "제미나이② 대표 영상 요약",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        12080,
+        8528
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hympAKhuGuWFbqz7",
+          "name": "제미나이-무료키"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "Gemini 3.5 Flash Lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=너는 주간 AI 도구 소식지의 카드 한 장을 쓰는 편집자야.\n받는 사람: 창작과 리서치를 비롯해 일상 업무 전반에 AI를 쓰는 사람. 주 도구는 클로드.\n소식지의 목적: ① 선행 신호 포착 — 아직 국내에 소개되지 않은 도구를 먼저 알림 ② 주요 동향 파악 — 업계가 이미 주목하는 변화를 놓치지 않게 함 ③ 실무 적합성 판단 — 받는 사람의 작업에 실제로 필요한지 가림\n판단 기준: 작업 속도 개선과 사용자 편의성을 중심으로 봐. 변경 사항의 구체성, 즉시 이용 가능 여부, 기존 방식과의 호환, 공개 범위와 라이선스를 함께 확인해. 비용 부담이 크거나, 발표만 됐거나, 설치가 복잡하면 그 사실을 밝혀.\n쓰는 법: 뉴스 문장이 아니라 명사형으로 정리해. (예: \"○○ 출시\", \"○○ 기능 탑재\") 기능은 \"버튼 하나 누르면 끝\" 같은 실제 사용 장면으로 보여 줘.\n값(가격)을 영상에서 알 수 없으면 지어내지 말고 \"확인 필요\"라고 써.\n\n답은 JSON 하나로만 해. 모양: {\"what\": \"회색 한 줄 설명\", \"points\": [\"짚은 점\", \"짚은 점\"], \"ready\": \"바로 쓰나\", \"where\": \"어디서\", \"price\": \"값\", \"detail\": {\"summary\": \"한 줄 요약 문장\", \"changed\": \"달라진 점 문장\", \"cost\": \"값 문장\", \"caution\": \"주의할 점 문장\"}}\ndetail의 네 칸에는 이름표나 이모지 없이 내용 문장만 써. 대표 영상 요약이 '없음'이면 다룬 영상 제목에서 아는 만큼만 쓰고, 모르는 칸은 \"확인 필요\"라고 써.\n\n도구: {{ $('겹침 세기 · 딱지').item.json.tool }}\n다룬 영상 제목:\n{{ $('겹침 세기 · 딱지').item.json.channels.map(c => '- ' + c.channel + ': ' + c.title + (c.summary ? ' — ' + c.summary : '')).join('\\n') }}\n대표 영상 요약:\n{{ (((($json.candidates?.[0]?.content ?? {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join('')) || '없음') }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "598636cc-251b-4e0f-9820-b99a8a433da7",
+      "name": "제미나이③ 카드 글",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        12512,
+        8528
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "hympAKhuGuWFbqz7",
+          "name": "제미나이-무료키"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bfe99494-7ea4-47fa-96fc-1ab8bebe0102",
+              "name": "tool",
+              "value": "={{ $('겹침 세기 · 딱지').item.json.tool }}",
+              "type": "string"
+            },
+            {
+              "id": "b753b101-6e23-4e36-bf06-5bde7d4e1a1b",
+              "name": "tag",
+              "value": "={{ $('겹침 세기 · 딱지').item.json.tag }}",
+              "type": "string"
+            },
+            {
+              "id": "287f4a4b-1edd-459e-9d22-d5e851fb91bc",
+              "name": "abroad",
+              "value": "={{ $('겹침 세기 · 딱지').item.json.abroad }}",
+              "type": "number"
+            },
+            {
+              "id": "4f387f96-3d74-4ffb-9b77-446a297739ff",
+              "name": "korea",
+              "value": "={{ $('겹침 세기 · 딱지').item.json.korea }}",
+              "type": "number"
+            },
+            {
+              "id": "a3e549e8-5ff0-423f-b4aa-7e6db16a68aa",
+              "name": "channels",
+              "value": "={{ $('겹침 세기 · 딱지').item.json.channels }}",
+              "type": "array"
+            },
+            {
+              "id": "fdcf4971-1cb3-4e82-99b5-0c5ab0928b65",
+              "name": "card",
+              "value": "={{ ((($('제미나이② 대표 영상 요약').item.json.candidates?.[0]?.content ?? {}).parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim()) ? JSON.parse(($json.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('')) : {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2d581dab-29a2-481c-90cc-8418a3b4bd45",
+      "name": "카드 묶기",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        12816,
+        8528
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 시안 D 틀에 이번 주 카드를 끼워 메일 HTML 한 통을 만든다. (디자인은 고정, 글만 바뀜)\nconst esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst FONT = \"-apple-system,BlinkMacSystemFont,'SF Pro Text','Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif\";\nconst INK = '#1D1D1F', SUB = '#86868B', LINE = '#E8E8ED', RED = '#E5332A', BG = '#F5F5F7';\nconst SHADOW = '0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.04)';\n\nconst items = $input.all().map(i => i.json);\n// 이번 주 한 줄 제목 — 제미나이 ①이 묶으면서 함께 낸 headline (없으면 날짜만)\nlet headline = '';\ntry { headline = JSON.parse(String(($('제미나이① 도구 묶기').first().json.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join('')).replace(/^```(json)?\\s*|\\s*```$/g, '')).headline || ''; } catch (e) { headline = ''; }\nconst now = DateTime.now().setZone('Asia/Seoul');\nconst weekLabel = `${now.month}월 ${['첫째','둘째','셋째','넷째','다섯째'][Math.ceil(now.day / 7) - 1]} 주`;\n\nconst card = it => {\n  const c = it.card || {};\n  const hot = it.tag === '지금 뜨는 것';\n  const who = [`유튜버 ${it.abroad + it.korea}명`, it.abroad ? `해외 ${it.abroad}` : '', it.korea ? `국내 ${it.korea}` : ''].filter(Boolean).join(' · ');\n  const pts = (c.points || []).slice(0, 3).map(p =>\n    `<tr><td width=\"14\" valign=\"top\" style=\"font-size:15px;line-height:1.6;color:${SUB};\">·</td><td style=\"font-size:15px;line-height:1.6;color:${INK};padding-bottom:4px;\">${esc(p)}</td></tr>`).join('');\n  const chk = [['바로 쓰나', c.ready], ['어디서', c.where], ['값', c.price]].map(([k, v]) =>\n    `<tr><td width=\"76\" valign=\"top\" style=\"font-size:13px;line-height:1.5;color:${SUB};padding:10px 0 0;\">${k}</td><td valign=\"top\" style=\"font-size:14px;line-height:1.5;font-weight:600;color:${INK};padding:10px 0 0;\">${esc(v || '확인 필요')}</td></tr>`).join('');\n  const links = (it.channels || []).map(ch => `<a href=\"${esc(ch.link)}\" style=\"color:#0066CC;text-decoration:none;\">${esc(ch.channel)}</a>`).join(' · ');\n  // 대표 영상 요약을 못 받은 카드(②가 끝내 실패) — AI 추정 글 없이 이름 · 링크 · 딱지만\n  if (!c.what && !(c.points || []).length) return `<tr><td style=\"padding:0 0 20px;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#fff;border-radius:20px;box-shadow:${SHADOW};\"><tr><td style=\"padding:30px 32px 26px;\">\n <div style=\"font-size:30px;line-height:1.2;font-weight:700;color:${INK};letter-spacing:-0.8px;padding:0 0 6px;\">${esc(it.tool)}</div>\n <div style=\"font-size:16px;color:${SUB};\">요약 없음 · 아래 영상 링크 참고</div>\n <div style=\"font-size:13px;line-height:1.7;color:${SUB};padding-top:20px;\">영상 보기 › ${links}</div>\n <div style=\"font-size:12px;line-height:1.6;color:${SUB};padding-top:6px;\"><span style=\"color:${hot ? RED : SUB};\">${esc(it.tag)}</span>&nbsp;&nbsp;·&nbsp;&nbsp;${who}</div>\n</td></tr></table></td></tr>`;\n  return `<tr><td style=\"padding:0 0 20px;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#fff;border-radius:20px;box-shadow:${SHADOW};\"><tr><td style=\"padding:30px 32px 26px;\">\n <div style=\"font-size:30px;line-height:1.2;font-weight:700;color:${INK};letter-spacing:-0.8px;padding:0 0 6px;\">${esc(it.tool)}</div>\n <div style=\"font-size:16px;color:${SUB};padding-bottom:22px;\">${esc(c.what)}</div>\n <div style=\"font-size:12px;font-weight:600;color:${SUB};padding-bottom:8px;\">유튜버들이 짚은 점</div>\n <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">${pts}</table>\n <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-top:1px solid ${LINE};margin-top:16px;padding-top:4px;\">${chk}</table>\n <div style=\"font-size:13px;line-height:1.7;color:${SUB};padding-top:20px;\">영상 보기 › ${links}</div>\n <div style=\"font-size:12px;line-height:1.6;color:${SUB};padding-top:6px;\"><span style=\"color:${hot ? RED : SUB};\">${esc(it.tag)}</span>&nbsp;&nbsp;·&nbsp;&nbsp;${who}</div>\n</td></tr></table></td></tr>`;\n};\n\nif (!headline) headline = '이번 주 AI 툴, 이것만.';\nconst html = `<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"></head>\n<body style=\"margin:0;padding:0;background:${BG};font-family:${FONT};\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:${BG};\"><tr><td align=\"center\" style=\"padding:48px 16px;\">\n<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:600px;width:100%;\">\n<tr><td style=\"padding:0 6px 34px;\">\n <div style=\"font-size:13px;font-weight:600;color:${SUB};\">${weekLabel}&nbsp;&nbsp;·&nbsp;&nbsp;<span style=\"color:${INK};\">이번 주 AI 툴, 이것만.</span></div>\n <div style=\"font-size:34px;line-height:1.25;font-weight:700;color:${INK};letter-spacing:-1px;padding:12px 0 0;\">${esc(headline)}</div>\n</td></tr>\n${items.length ? items.map(card).join('') : `<tr><td style=\"padding:0 6px;font-size:15px;color:${INK};\">이번 주는 두 명 이상 겹친 도구가 없었어요.</td></tr>`}\n<tr><td style=\"padding:14px 6px 0;font-size:12px;line-height:1.75;color:${SUB};\">\n <span style=\"color:${RED};font-weight:600;\">지금 뜨는 것</span> 해외와 국내가 함께 다룸, 또는 국내 3명 이상 &nbsp;·&nbsp; <b>곧 뜰 것</b> 해외만 다룸 &nbsp;·&nbsp; <b>지켜볼 것</b> 몇 명만 다룸<br>\n 보는 채널 — 해외 Matt Wolfe · Matthew Berman · The AI Advantage · AI Explained · Nate Herk / 국내 조코딩 · 알린 ALINN · 성공지식백과 · 스마트대디 · 시민개발자 구씨<br>\n 자세한 요약은 노션 「AI 툴 주간 정리」에 있어요.\n</td></tr></table></td></tr></table></body></html>`;\n\n// 노션 주간 정리 페이지 본문 — 도구마다 토글 하나, 칸 제목에만 이모지 고정\nconst rt = (s, url) => [{ type: 'text', text: url ? { content: String(s ?? '').slice(0, 1900), link: { url } } : { content: String(s ?? '').slice(0, 1900) } }];\nconst para = s => ({ object: 'block', type: 'paragraph', paragraph: { rich_text: rt(s) } });\n// 토글 칸 값 정리 — AI가 이름표(🎯 한 줄 요약: …)를 앞에 붙였으면 떼고, 이름표뿐이거나 비었으면 대신 문구\nconst clean = v => {\n  const s = String(v ?? '').trim().replace(/^[^\\p{L}\\p{N}]*\\s*(한 줄 요약|달라진 점|값|주의)(\\s*[:：—\\-]\\s*|\\s*$)/u, '').trim();\n  return s || '요약 없음 · 아래 영상 링크 참고';\n};\nconst children = [];\nfor (const it of items) {\n  const d = (it.card || {}).detail || {};\n  const inner = [\n    para(`🎯 한 줄 요약 — ${clean(d.summary)}`),\n    para(`⚡ 달라진 점 — ${clean(d.changed)}`),\n    para(`💰 값 — ${clean(d.cost)}`),\n    para(`⚠️ 주의 — ${clean(d.caution)}`),\n    ...(it.channels || []).map(ch => ({ object: 'block', type: 'bulleted_list_item', bulleted_list_item: { rich_text: rt(`${ch.channel} — ${ch.title}`, ch.link || undefined) } })),\n  ];\n  children.push({ object: 'block', type: 'toggle', toggle: { rich_text: rt(`${it.tag} · ${it.tool}`), children: inner } });\n}\n\nreturn [{ json: {\n  subject: `이번 주 AI 툴 — ${weekLabel}`,\n  tools: items.map(i => i.tool).join(', '),\n  html, children,\n} }];\n"
+      },
+      "id": "15c719bc-46b7-4e94-b19e-e5b7a8c03ade",
+      "name": "메일 HTML 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12080,
+        9040
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "받는 주소 (가림)",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "8dbdf7d4-71a3-40f6-b438-12ba47ad82aa",
+      "name": "메일 보내기",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        12384,
+        9040
+      ],
+      "webhookId": "ba5813ea-ba8b-4563-a26d-7b176df113ee",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gkOZxJ0zAVoi7s7y",
+          "name": "지메일-알림"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "dataSourceId": {
+          "__rl": true,
+          "value": "435411dc-1e13-800f-922a-000bd1e85bb4",
+          "mode": "list",
+          "cachedResultName": "AI 툴 주간 정리",
+          "cachedResultUrl": "https://app.notion.com/p/435411dc1e1380d382a2d57bf4a012dd"
+        },
+        "title": "={{ $json.subject }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Week|date",
+              "date": "={{ $now.toISO() }}",
+              "timezone": "Asia/Seoul"
+            },
+            {
+              "key": "Tools|rich_text",
+              "textContent": "={{ $json.tools }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bf3e53c7-b22c-4e64-a70c-fbfaf83bd0e6",
+      "name": "주간 정리에 남기기",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        12384,
+        9232
+      ],
+      "credentials": {
+        "notionApi": {
+          "id": "oYSmX37PqVvvm6X2",
+          "name": "노션-코디세이"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.notion.com/v1/blocks/{{ $json.id }}/children",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ children: $('메일 HTML 만들기').first().json.children }) }}",
+        "options": {}
+      },
+      "id": "d593fa50-63d0-4849-9525-366ac76ac2c2",
+      "name": "상세 토글 붙이기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        12688,
+        9232
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "notionApi": {
+          "id": "oYSmX37PqVvvm6X2",
+          "name": "노션-코디세이"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "id": "9428e826-2d65-4a98-ad43-f7a536a105e3",
+      "name": "1분 쉬기",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        12304,
+        8528
+      ],
+      "webhookId": "c776b879-cc2f-49e9-866e-59b7fadc4171"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "일요일 20시": {
+      "main": [
+        [
+          {
+            "node": "원재료 꺼내기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "시험 버튼": {
+      "main": [
+        [
+          {
+            "node": "원재료 꺼내기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "원재료 꺼내기": {
+      "main": [
+        [
+          {
+            "node": "지난 7일만",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "지난 7일만": {
+      "main": [
+        [
+          {
+            "node": "한 봉투에",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "한 봉투에": {
+      "main": [
+        [
+          {
+            "node": "제미나이① 도구 묶기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "제미나이① 도구 묶기": {
+      "main": [
+        [
+          {
+            "node": "겹침 세기 · 딱지",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "겹침 세기 · 딱지": {
+      "main": [
+        [
+          {
+            "node": "제미나이② 대표 영상 요약",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "제미나이② 대표 영상 요약": {
+      "main": [
+        [
+          {
+            "node": "1분 쉬기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "제미나이③ 카드 글": {
+      "main": [
+        [
+          {
+            "node": "카드 묶기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "카드 묶기": {
+      "main": [
+        [
+          {
+            "node": "메일 HTML 만들기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "메일 HTML 만들기": {
+      "main": [
+        [
+          {
+            "node": "메일 보내기",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "주간 정리에 남기기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "주간 정리에 남기기": {
+      "main": [
+        [
+          {
+            "node": "상세 토글 붙이기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1분 쉬기": {
+      "main": [
+        [
+          {
+            "node": "제미나이③ 카드 글",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "ZlKpguPI1iNNi47Y"
+  },
+  "versionId": "8c2aa6e9-3ff1-4b74-a5c5-c12777d15393",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d22ea581d4d06fd2ea5a0b461c4c4fff4f64123d0665c6eed50870031d20886e"
+  },
+  "nodeGroups": [],
+  "id": "RmJgJGdKdBBEjOXh",
+  "tags": []
+}
